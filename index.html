@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אקדמיית ILLUSTRATOR - שליטה בכלי ה-Curvature Tool</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts - Assistant & Heebo -->
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Assistant', 'Heebo', sans-serif;
+      background-color: #FAF7F0;
+    }
+    .cream-bg { background-color: #FAF7F0; }
+    .card-shadow { box-shadow: 0 4px 20px -2px rgba(139, 92, 26, 0.08); }
+    
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .tabs-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    @keyframes tuvia-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(234, 88, 12, 0); }
+    }
+    .tuvia-fab {
+      animation: tuvia-glow 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="cream-bg text-stone-800 min-h-screen pb-12 transition-all duration-300">
+
+  <!-- 🌟 חלון מודאל להגדלת תמונת התוצר הסופי 🌟 -->
+  <div id="image-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden cursor-pointer p-4 transition-all duration-300" onclick="closeImageModal()">
+    <div class="relative max-w-4xl max-h-[90vh] bg-white rounded-3xl p-3 shadow-2xl border-4 border-orange-500 overflow-hidden" onclick="event.stopPropagation()">
+      <button onclick="closeImageModal()" class="absolute top-4 left-4 bg-orange-600 hover:bg-orange-700 text-white font-black w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-lg transition-all z-10">
+        ✕
+      </button>
+      <img id="modal-img" src="https://lh3.googleusercontent.com/d/1yZTyyK0lRHlxT7zj6rw_uQFa2O1GknV9" alt="התוצר הסופי המלא" class="w-full h-auto max-h-[80vh] object-contain rounded-2xl" />
+      <p class="text-center font-bold text-stone-700 mt-3 text-sm">לחץ על התמונה או על ה-X לסגירה</p>
+    </div>
+  </div>
+
+  <!-- 🌟 חלונית צפה - טוביה הבוט 🌟 -->
+  <a href="https://gemini.google.com/gem/182jqjh6fxGeiMJ3R2si6dovgXIugR93N?usp=sharing" target="_blank" rel="noopener"
+     class="tuvia-fab fixed bottom-6 left-6 z-50 block w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-2xl transition duration-300 transform hover:scale-105 border-4 border-white bg-white">
+    <img src="https://lh3.googleusercontent.com/d/1BHxytxfATgrv3wpk_8slqpRX08p2Dzml" alt="טוביה הבוט" class="w-full h-full object-cover block">
+  </a>
+
+  <!-- חלון חגיגת סיום משימה -->
+  <div id="celebration-overlay" class="fixed inset-0 bg-orange-500/20 backdrop-blur-xs z-50 flex flex-col items-center justify-center hidden">
+    <div class="bg-white p-8 rounded-3xl shadow-2xl border-4 border-orange-500 text-center max-w-sm mx-4 transform scale-95 transition-transform duration-300">
+      <span class="text-7xl mb-4 block animate-bounce">🏆🦊🌙</span>
+      <h3 class="text-3xl font-extrabold text-orange-600 mb-2">איזה מאסטר אתה!</h3>
+      <p class="text-stone-700 font-bold text-lg mb-6">פיצחת את כלי ה-Curvature כמו אחוואן אמיתי! השועל והלילה שלך נראים מדהים!</p>
+      <button onclick="closeCelebration()" class="bg-orange-600 hover:bg-orange-700 text-white font-black px-6 py-3 rounded-xl transition-all shadow-md">
+        יאללה, למשימה הבאה! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- באנר עליון -->
+  <header class="bg-white border-b border-orange-100 shadow-xs sticky top-0 z-40 backdrop-blur-md bg-white/90">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      
+      <!-- לוגו וכותרת -->
+      <div class="flex items-center gap-3">
+        <div class="bg-[#330000] text-[#FF9A00] w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl border-2 border-[#FF9A00] shadow-md shrink-0">
+          Ai
+        </div>
+
+        <div class="bg-orange-600 text-white p-2.5 rounded-2xl shadow-md shrink-0 flex items-center justify-center" title="Curvature Tool (Shift + ~)">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17c4-8 10-12 18-2" />
+            <circle cx="3" cy="17" r="2" fill="white" />
+            <circle cx="12" cy="11" r="2" fill="white" />
+            <circle cx="21" cy="15" r="2" fill="white" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-stone-900 leading-tight">אקדמיית ILLUSTRATOR של האחוואנים</h1>
+          <p class="text-xs sm:text-sm text-stone-500 font-medium">מאסטרקלאס: שרטוט שועל וקטורי ולילה בעזרת כלי ה-Curvature Tool 🚀</p>
+        </div>
+      </div>
+
+      <!-- סטטוס השיעור -->
+      <div class="bg-orange-50 px-4 py-2.5 rounded-xl border border-orange-100 text-orange-700 text-sm font-black flex items-center gap-2">
+        <span>✨ כלי מרכזי: Curvature Tool (Shift + ~)</span>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    
+    <!-- תיבת מוטיבציה שבועית -->
+    <section class="bg-orange-50/50 border border-orange-100 rounded-3xl p-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-4 card-shadow relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-24 h-24 bg-orange-200/20 rounded-full blur-2xl"></div>
+      <div class="flex items-center gap-4 relative z-10">
+        <span class="text-4xl hidden sm:inline">🧙‍♂️🦊</span>
+        <div>
+          <h4 class="text-orange-800 font-black text-lg">פינת המנטור המטורלל:</h4>
+          <p id="motivation-box" class="text-stone-700 font-bold text-md transition-all duration-300">לחצו על הכפתור משמאל או סמנו שלבים כדי לקבל זריקת אנרגיה מטורללת!</p>
+        </div>
+      </div>
+      <button 
+        onclick="triggerRandomMotivation()"
+        class="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-black px-6 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all text-sm whitespace-nowrap"
+      >
+        תדלק אותי במוטיבציה! ⚡
+      </button>
+    </section>
+
+    <!-- גריד ראשי -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <section class="lg:col-span-12 flex flex-col gap-6">
+        
+        <!-- סרגל הטאבים הדינמי למעבר בין 4 שלבי העבודה -->
+        <div class="w-full overflow-hidden bg-white/40 p-2 rounded-2xl border border-stone-200/60 card-shadow">
+          <div id="tabs-container" class="tabs-scroll flex flex-nowrap overflow-x-auto gap-3 py-1 px-1">
+            <!-- הטאבים ייווצרו דינמית על ידי ה-JS -->
+          </div>
+        </div>
+
+        <!-- כרטיסיית תוכן השיעור הפעיל -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-stone-100 transition-all">
+          
+          <!-- כותרת השיעור + חלונית התוצר הסופי משמאל -->
+          <div class="border-b border-stone-100 pb-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            
+            <!-- טקסט כותרת ותיאור -->
+            <div class="flex-1">
+              <span id="lesson-badge" class="bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider mb-3 inline-block">
+                טוען שלב...
+              </span>
+              <h2 id="lesson-title" class="text-2xl sm:text-3xl font-black text-stone-900 mb-2 leading-snug"></h2>
+              <p id="lesson-desc" class="text-stone-600 font-semibold text-base sm:text-lg mb-0 leading-relaxed"></p>
+            </div>
+
+            <!-- 🖼️ חלונית תוצר סופי להגדלה משמאל -->
+            <div onclick="openImageModal()" class="shrink-0 flex flex-col items-center bg-orange-50/80 p-2.5 rounded-2xl border border-orange-200 card-shadow hover:border-orange-400 group cursor-pointer transition-all">
+              <div class="relative overflow-hidden rounded-xl w-36 h-24 border border-orange-200 bg-stone-800">
+                <img src="https://lh3.googleusercontent.com/d/1yZTyyK0lRHlxT7zj6rw_uQFa2O1GknV9" alt="התוצר הסופי המבוקש" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                  <span class="text-white text-[11px] font-black bg-orange-600/90 px-2 py-1 rounded-lg shadow-md group-hover:scale-105 transition-transform flex items-center gap-1">
+                    🔍 הגדל תמונה
+                  </span>
+                </div>
+              </div>
+              <span class="text-xs font-black text-orange-900 mt-1.5">🎯 תוצר היעד הסופי</span>
+            </div>
+
+          </div>
+
+          <!-- גריד 4 החלוניות -->
+          <div class="my-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- 1. חלונית תוצר לפני -->
+            <div class="p-4 bg-stone-50 border border-stone-200 rounded-2xl flex flex-col items-center">
+              <span class="text-xs font-extrabold text-stone-600 mb-2 uppercase tracking-wider">🖼️ תוצר לפני (גרסת בסיס):</span>
+              <div id="before-preview" class="w-full bg-white rounded-xl border border-stone-200 p-2 flex items-center justify-center min-h-[220px] shadow-xs"></div>
+            </div>
+
+            <!-- 2. חלונית קוד SVG (לפני) -->
+            <div class="p-4 bg-stone-50 border border-stone-200 rounded-2xl flex flex-col">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold text-stone-600 uppercase tracking-wider">💻 קוד SVG (לפני):</span>
+                <button onclick="copyCode('before')" class="text-xs bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold px-2.5 py-1 rounded-lg transition-all">
+                  📋 העתק
+                </button>
+              </div>
+              <pre class="bg-stone-900 text-amber-300 p-3 rounded-xl text-[11px] font-mono overflow-x-auto max-h-48 dir-ltr border border-stone-800 shadow-inner select-all"><code id="before-code"></code></pre>
+            </div>
+
+            <!-- 3. חלונית תוצר אחרי -->
+            <div class="p-4 bg-orange-50/50 border border-orange-200 rounded-2xl flex flex-col items-center">
+              <span class="text-xs font-extrabold text-orange-800 mb-2 uppercase tracking-wider">🌟 תוצר אחרי (גרסה מושלמת / לילה):</span>
+              <div id="after-preview" class="w-full bg-white rounded-xl border border-orange-200 p-2 flex items-center justify-center min-h-[220px] shadow-xs"></div>
+            </div>
+
+            <!-- 4. חלונית קוד SVG מלא (אחרי) -->
+            <div class="p-4 bg-orange-50/50 border border-orange-200 rounded-2xl flex flex-col">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold text-orange-800 uppercase tracking-wider">💻 קוד SVG מלא (אחרי):</span>
+                <button onclick="copyCode('after')" class="text-xs bg-orange-600 hover:bg-orange-700 text-white font-bold px-2.5 py-1 rounded-lg transition-all">
+                  📋 העתק קוד מלא
+                </button>
+              </div>
+              <pre class="bg-stone-900 text-emerald-400 p-3 rounded-xl text-[11px] font-mono overflow-x-auto max-h-48 dir-ltr border border-stone-800 shadow-inner select-all"><code id="after-code"></code></pre>
+            </div>
+
+          </div>
+          
+          <div id="lesson-encouragement" class="mb-6 bg-[#FAF7F0] border-l-4 border-orange-500 p-4 rounded-xl text-stone-700 italic font-bold text-sm leading-relaxed"></div>
+
+          <!-- מד התקדמות -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-extrabold text-stone-700 text-sm">התקדמות המשימה:</span>
+              <span id="progress-text" class="font-black text-orange-600 text-sm bg-orange-50 px-2.5 py-1 rounded-lg">0% הושלם</span>
+            </div>
+            <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+              <div id="progress-bar" class="bg-orange-600 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- שלבי המשימה -->
+          <div class="space-y-4 mb-8">
+            <h3 class="font-black text-lg text-stone-900 mb-2">📋 שלבי העבודה שלך ב-Curvature Tool באילוסטרייטור:</h3>
+            <div id="steps-container" class="space-y-4"></div>
+          </div>
+
+          <!-- כפתור סיום משימה -->
+          <div class="flex justify-end pt-4 border-t border-stone-100">
+            <button
+              id="finish-btn"
+              disabled
+              onclick="triggerCelebration()"
+              class="w-full sm:w-auto font-black px-8 py-4 rounded-2xl shadow-lg transition-all duration-300 text-center bg-stone-200 text-stone-400 cursor-not-allowed"
+            >
+              השלם את כל השלבים למעלה כדי לסיים
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- פוטר -->
+    <footer class="text-center mt-12 pt-6 border-t border-stone-200 text-xs text-stone-500 font-medium">
+      <p>© 2026 אקדמיית אילוסטרייטור של האחוואנים. כל הזכויות שמורות למעצבי העל.</p>
+      <p class="mt-1 text-orange-600">״לחיצה אחת לעיקול, דאבל-קליק לפינה חדה – ה-Curvature Tool הוא הכלי הכי חזק של המעצב!״</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const lessonsData = [
+      {
+        id: 1,
+        title: '🎯 חלק 1: "בניית גוף וגב השועל בעזרת Curvature Tool"',
+        subtitle: '🦊 1. גוף השועל',
+        description: 'לומדים ליצור את הקימור החלק של הגב, הבטן והחזה של השועל על ידי הוספת נקודות עיקול טבעיות.',
+        encouragement: 'עם ה-Curvature Tool (Shift + ~) פשוט מקליקים והקו מתעקל מעצמו במתיחה אורגנית מושלמת!',
+        svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <rect x="90" y="85" width="110" height="35" fill="#EE7B1D"/>
+</svg>`,
+        svgAfter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+</svg>`,
+        steps: [
+          { id: '1-1', text: 'בוחרים את כלי ה-Curvature Tool בסרגל הכלים (מקש קיצור: Shift + ~).' },
+          { id: '1-2', text: 'לוחצים נקודה ראשונה בבסיס הבטן (משמאל) וממשיכים ללחוץ למעלה לקבלת קשת גב עגולה ורכה.' },
+          { id: '1-3', text: 'עבור פינה חדה בחיבור: מבצעים דאבל-קליק (Double-Click) על נקודת העגינה כדי להפוך אותה מנקודה מעוגלת לזווית ישרה/חדה.' },
+          { id: '1-4', text: 'משלימים את הצורה לצורה סגורה וצובעים בכתום שועלי (#EE7B1D).' }
+        ]
+      },
+      {
+        id: 2,
+        title: '🎯 חלק 2: "ראש השועל, האף, העיניים והשפם"',
+        subtitle: '📐 2. ראש ופרטי פנים',
+        description: 'שרטוט הראש המשולש בנטייה למעלה וימינה, יצירת עין עצומה/ישנה, אף שחור חד ושפמים בעזרת קווים נקיים.',
+        encouragement: 'שימוש בדאבל-קליק ב-Curvature מאפשר לשלב קווים ישרים וחדים של החרטום יחד עם הקימור של הראש!',
+        svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+  <rect x="80" y="60" width="40" height="30" fill="#F58A27"/>
+</svg>`,
+        svgAfter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <!-- גוף -->
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+  <!-- ראש עליון ותחתון -->
+  <polygon points="95,60 135,82 88,85" fill="#F58A27"/>
+  <polygon points="88,85 135,82 85,105" fill="#EE7B1D"/>
+  <!-- אוזן -->
+  <polygon points="95,60 88,50 102,57" fill="#EE7B1D"/>
+  <polygon points="94,60 89,53 99,58" fill="#FFFFFF"/>
+  <!-- אף -->
+  <polygon points="135,82 128,78 129,85" fill="#231F20"/>
+  <!-- עין עצומה -->
+  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+  <!-- שפמים -->
+  <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="110" y1="91" x2="123" y2="89" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="112" y1="96" x2="124" y2="92" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`,
+        steps: [
+          { id: '2-1', text: 'שרטוט הראש: יוצרים את מתווה הראש הנטוי למעלה וימינה בעזרת דאבל-קליקים בחרטום ובאוזן ליצירת פינות חדות.' },
+          { id: '2-2', text: 'אף שחור: מניחים משולש כהה בקצה החרטום הנטוי (שפיץ ימני עליון).' },
+          { id: '2-3', text: 'עין עצומה: בעזרת Curvature Tool מותחים קשת פתוחה קטנה בעלת עיקול רך כלפי מטה וקובעים Stroke כהה בעובי 2pt.' },
+          { id: '2-4', text: 'שפמים: מותחים 3 קווים ישרים ואלכסוניים בבסיס הלחי התחתונה.' }
+        ]
+      },
+      {
+        id: 3,
+        title: '🎯 חלק 3: "הזנב הזקוף והפרווה הלבנה בחזה ובזנב"',
+        subtitle: '🌾 3. זנב ופרטי פרווה',
+        description: 'עיצוב הזנב המעוגל העולה למעלה בצד ימין, שילוב שפיץ לבן בקצה הזנב ודשא/פרווה בתחתית הבטן.',
+        encouragement: 'כלי ה-Curvature מושלם ליצירת הקיעור של הזנב הזקוף העולה בטבעיות מורמת!',
+        svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+  <rect x="195" y="70" width="20" height="50" fill="#EE7B1D"/>
+</svg>`,
+        svgAfter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <!-- זנב -->
+  <path d="M 195,120 L 195,75 C 195,55 220,55 220,75 L 220,120 Z" fill="#EE7B1D"/>
+  <path d="M 205,75 C 205,60 220,60 220,75 L 220,95 C 212,95 205,85 205,75 Z" fill="#FFFFFF"/>
+  <!-- גוף -->
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+  <!-- ראש -->
+  <polygon points="95,60 135,82 88,85" fill="#F58A27"/>
+  <polygon points="88,85 135,82 85,105" fill="#EE7B1D"/>
+  <polygon points="95,60 88,50 102,57" fill="#EE7B1D"/>
+  <polygon points="94,60 89,53 99,58" fill="#FFFFFF"/>
+  <polygon points="135,82 128,78 129,85" fill="#231F20"/>
+  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+  <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="110" y1="91" x2="123" y2="89" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="112" y1="96" x2="124" y2="92" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- עשב/פרווה בתחתית -->
+  <polygon points="105,120 109,108 113,120 117,105 121,120" fill="#FFFFFF"/>
+  <polygon points="175,120 179,109 183,120 187,110 191,120" fill="#FFFFFF"/>
+</svg>`,
+        steps: [
+          { id: '3-1', text: 'שרטוט הזנב: בעזרת Curvature מותחים קשת חלקה שיוצאת מחלקו האחורי של הגוף ועולה אנכית כלפי מעלה עם קצה מעוגל.' },
+          { id: '3-2', text: 'שפיץ זנב לבן: מציירים אלמנט פנימי לבן בקצה הזנב העליון ליצירת הפרווה הבוהקת.' },
+          { id: '3-3', text: 'שיני פרווה בתחתית: מציירים משולשים קטנים לבנים וחדים בחיבור שבין השועל לקרקע.' },
+          { id: '3-4', text: 'מאחדים את חלקי השועל לקבוצה אחת דחיסה באמצעות Ctrl + G.' }
+        ]
+      },
+      {
+        id: 4,
+        title: '🎯 חלק 4: "יצירת אווירת הלילה: ירח, כוכבים וצלליות"',
+        subtitle: '🌙 4. לילה, ירח וצל',
+        description: 'הוספת שמיים כהים (#4A4D50), כוכבים כתומים במעטפת קווים וצל אלכסוני דרמטי מתחת לשועל.',
+        encouragement: 'זהו השלב שמביא את כל הציור לחיים מרהיבים! שילוב של ניגודיות וצלליות שטוחות (Flat Shadows)!',
+        svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+</svg>`,
+        svgAfter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
+  <!-- שמיים וקרקע -->
+  <rect width="300" height="120" fill="#4A4D50"/>
+  <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
+  
+  <!-- צל אלכסוני -->
+  <polygon points="90,120 170,160 0,160 0,120" fill="#CBD0D5"/>
+
+  <!-- כוכבים במעטפת כתום -->
+  <polygon points="60,30 63,38 72,38 65,43 67,51 60,46 53,51 55,43 48,38 57,38" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
+  <polygon points="120,35 122,41 129,41 124,45 126,51 120,47 114,51 116,45 111,41 118,41" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
+  <polygon points="175,25 178,33 187,33 180,38 182,46 175,41 168,46 170,38 163,33 172,33" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
+  <polygon points="235,30 238,38 247,38 240,43 242,51 235,46 228,51 230,43 223,38 232,38" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
+  <polygon points="145,55 146,58 150,58 147,60 148,64 145,62 142,64 143,60 140,58 144,58" fill="#EE7B1D"/>
+
+  <!-- זנב -->
+  <path d="M 195,120 L 195,75 C 195,55 220,55 220,75 L 220,120 Z" fill="#EE7B1D"/>
+  <path d="M 205,75 C 205,60 220,60 220,75 L 220,95 C 212,95 205,85 205,75 Z" fill="#FFFFFF"/>
+
+  <!-- גוף -->
+  <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
+
+  <!-- ראש (חלק עליון ותחתון) -->
+  <polygon points="95,60 135,82 88,85" fill="#F58A27"/>
+  <polygon points="88,85 135,82 85,105" fill="#EE7B1D"/>
+
+  <!-- אוזן -->
+  <polygon points="95,60 88,50 102,57" fill="#EE7B1D"/>
+  <polygon points="94,60 89,53 99,58" fill="#FFFFFF"/>
+
+  <!-- אף -->
+  <polygon points="135,82 128,78 129,85" fill="#231F20"/>
+
+  <!-- עין עצומה -->
+  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- שפמים -->
+  <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="110" y1="91" x2="123" y2="89" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="112" y1="96" x2="124" y2="92" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- עשב/פרווה בתחתית -->
+  <polygon points="105,120 109,108 113,120 117,105 121,120" fill="#FFFFFF"/>
+  <polygon points="175,120 179,109 183,120 187,110 191,120" fill="#FFFFFF"/>
+</svg>`,
+        steps: [
+          { id: '4-1', text: 'רקע השמיים והקרקע: מציירים מלבן שמיים אפור-כהה (#4A4D50) ומלבן קרקע בהיר (#E2E5E8) בתחתית.' },
+          { id: '4-2', text: 'צל אלכסוני נפול: מציירים מצולע אפור (#CBD0D5) היוצא מזווית גוף השועל ונמתח אלכסונית שמאלה ומטה.' },
+          { id: '4-3', text: 'כוכבים בשמיים: משתמשים בכלי ה-Star Tool ליצירת כוכבים בקו מתאר (Outline) כתום בשמי הלילה.' },
+          { id: '4-4', text: 'מוודאים שכל השכבות מסודרות נכון (השועל מעל הרקע והצל, והכוכבים מאחוריו).' }
+        ]
+      }
+    ];
+
+    const encouragingQuotes = [
+      "פשששש יא תותח על! איזה שליטה ב-Curvature Tool!",
+      "אחוואניאסקי, דיוק העקומות שלך חלק יותר ממשי!",
+      "כל הקלקה שלך ב-Curvature היא אמנות טהורה!",
+      "אילוסטרייטור בוכה מרוב נחת! השועל הלילי הזה יצא מטורף!",
+      "אתה לא רק מעצב, אתה אמן דמויות וקטוריות סופר מקצועי!",
+      "איזה מעבר מושלם בין פינה חדה לעקומה רכה!",
+      "התלמיד עלה על רבו! איור אגדי, גאה בך ברמות!"
+    ];
+
+    let activeTab = 1;
+    let completedSteps = {};
+
+    function renderTabs() {
+      const container = document.getElementById('tabs-container');
+      container.innerHTML = '';
+      
+      lessonsData.forEach((lesson) => {
+        const isActive = activeTab === lesson.id;
+        const tabBtn = document.createElement('button');
+        
+        tabBtn.className = `flex-shrink-0 py-3 px-6 rounded-xl font-bold text-sm transition-all duration-300 flex flex-col items-center justify-center min-w-[190px] border ${
+          isActive 
+            ? 'bg-orange-600 text-white border-orange-600 shadow-md scale-[1.02]' 
+            : 'bg-transparent text-stone-600 border-stone-200 hover:bg-orange-50 hover:text-orange-600'
+        }`;
+        
+        tabBtn.innerHTML = `
+          <span class="text-[10px] uppercase tracking-wider ${isActive ? 'text-orange-200' : 'text-stone-400'}">שלב ${lesson.id}</span>
+          <span class="text-sm font-black mt-0.5 whitespace-nowrap">${lesson.subtitle}</span>
+        `;
+        
+        tabBtn.onclick = () => {
+          activeTab = lesson.id;
+          renderTabs();
+          renderActiveLesson();
+        };
+        
+        container.appendChild(tabBtn);
+      });
+    }
+
+    function renderActiveLesson() {
+      const lesson = lessonsData.find(l => l.id === activeTab);
+      if (!lesson) return;
+
+      document.getElementById('lesson-badge').innerText = `שלב ${lesson.id} מתוך ${lessonsData.length}`;
+      document.getElementById('lesson-title').innerText = lesson.title;
+      document.getElementById('lesson-desc').innerText = lesson.description;
+      document.getElementById('lesson-encouragement').innerText = `💡 "${lesson.encouragement}"`;
+
+      // טעינת תצוגות קוד ו-SVG
+      document.getElementById('before-preview').innerHTML = lesson.svgBefore;
+      document.getElementById('before-code').innerText = lesson.svgBefore;
+
+      document.getElementById('after-preview').innerHTML = lesson.svgAfter;
+      document.getElementById('after-code').innerText = lesson.svgAfter;
+
+      const stepsContainer = document.getElementById('steps-container');
+      stepsContainer.innerHTML = '';
+
+      lesson.steps.forEach((step, index) => {
+        const isChecked = !!completedSteps[step.id];
+        const stepDiv = document.createElement('div');
+        stepDiv.className = `flex gap-4 p-4 rounded-2xl border transition-all cursor-pointer select-none items-start ${
+          isChecked 
+            ? 'bg-orange-50/30 border-orange-300' 
+            : 'bg-white border-stone-200 hover:border-stone-400'
+        }`;
+        
+        stepDiv.onclick = () => toggleStep(step.id);
+
+        stepDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center font-black shrink-0 transition-all ${
+            isChecked 
+              ? 'bg-orange-600 text-white rotate-[360deg]' 
+              : 'bg-stone-100 text-stone-600'
+          }">
+            ${isChecked ? `
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            ` : index + 1}
+          </div>
+          <p class="font-bold text-sm sm:text-base leading-relaxed ${
+            isChecked ? 'text-stone-400 line-through' : 'text-stone-800'
+          }">
+            ${step.text}
+          </p>
+        `;
+
+        stepsContainer.appendChild(stepDiv);
+      });
+
+      calculateProgress();
+    }
+
+    function toggleStep(stepId) {
+      completedSteps[stepId] = !completedSteps[stepId];
+      
+      if (completedSteps[stepId]) {
+        const randomEncouragement = encouragingQuotes[Math.floor(Math.random() * encouragingQuotes.length)];
+        document.getElementById('motivation-box').innerText = randomEncouragement;
+      }
+      
+      renderActiveLesson();
+    }
+
+    function calculateProgress() {
+      const lesson = lessonsData.find(l => l.id === activeTab);
+      if (!lesson) return;
+
+      const totalSteps = lesson.steps.length;
+      const completedCount = lesson.steps.filter(step => completedSteps[step.id]).length;
+      const progressPercent = Math.round((completedCount / totalSteps) * 100);
+
+      document.getElementById('progress-text').innerText = `${progressPercent}% הושלם`;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+      const finishBtn = document.getElementById('finish-btn');
+      if (progressPercent === 100) {
+        finishBtn.disabled = false;
+        finishBtn.innerText = '🎉 סיימתי את השלב בהצלחה! 🎉';
+        finishBtn.className = 'w-full sm:w-auto font-black px-8 py-4 rounded-2xl shadow-lg transition-all duration-300 text-center bg-orange-600 text-white hover:bg-orange-700 hover:scale-105 active:scale-95 cursor-pointer';
+      } else {
+        finishBtn.disabled = true;
+        finishBtn.innerText = 'השלם את כל השלבים למעלה כדי לסיים';
+        finishBtn.className = 'w-full sm:w-auto font-black px-8 py-4 rounded-2xl shadow-lg transition-all duration-300 text-center bg-stone-200 text-stone-400 cursor-not-allowed';
+      }
+    }
+
+    function copyCode(type) {
+      const lesson = lessonsData.find(l => l.id === activeTab);
+      if (!lesson) return;
+
+      const codeToCopy = type === 'before' ? lesson.svgBefore : lesson.svgAfter;
+      navigator.clipboard.writeText(codeToCopy);
+      alert(`קוד ה-SVG (${type === 'before' ? 'לפני' : 'אחרי'}) הועתק בהצלחה! 📋`);
+    }
+
+    // פונקציות פתיחה וסגירה של הגדלת התמונה (Modal)
+    function openImageModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.add('hidden');
+    }
+
+    function triggerCelebration() {
+      const overlay = document.getElementById('celebration-overlay');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.querySelector('div').classList.remove('scale-95');
+        overlay.querySelector('div').classList.add('scale-100');
+      }, 50);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCelebration();
+        closeImageModal();
+      }
+    });
+
+    function closeCelebration() {
+      const overlay = document.getElementById('celebration-overlay');
+      overlay.querySelector('div').classList.remove('scale-100');
+      overlay.querySelector('div').classList.add('scale-95');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 150);
+    }
+
+    function triggerRandomMotivation() {
+      const randomQuote = encouragingQuotes[Math.floor(Math.random() * encouragingQuotes.length)];
+      document.getElementById('motivation-box').innerText = randomQuote;
+    }
+
+    window.onload = function() {
+      renderTabs();
+      renderActiveLesson();
+    };
+  </script>
+</body>
+</html>
