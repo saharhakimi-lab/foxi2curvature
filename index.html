@@ -50,7 +50,7 @@
       <button onclick="closeImageModal()" class="absolute top-4 left-4 bg-orange-600 hover:bg-orange-700 text-white font-black w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-lg transition-all z-10">
         ✕
       </button>
-      <img id="modal-img" src="https://lh3.googleusercontent.com/d/1yZTyyK0lRHlxT7zj6rw_uQFa2O1GknV9" alt="התוצר הסופי המלא" class="w-full h-auto max-h-[80vh] object-contain rounded-2xl" />
+      <img id="modal-img" src="https://lh3.googleusercontent.com/d/1E2mzZcTnhzaKj2-P-Vsr36upFsodV8Pr" alt="התוצר הסופי המלא" class="w-full h-auto max-h-[80vh] object-contain rounded-2xl" />
       <p class="text-center font-bold text-stone-700 mt-3 text-sm">לחץ על התמונה או על ה-X לסגירה</p>
     </div>
   </div>
@@ -94,7 +94,7 @@
 
         <div>
           <h1 class="text-xl sm:text-2xl font-black text-stone-900 leading-tight">מעצבים את השועל עם סהר</h1>
-          <p class="text-xs sm:text-sm text-stone-500 font-medium">מאסטרקלאס: שרטוט שועל וקטורי ולילה בעזרת כלי ה-Curvature Tool 🚀</p>
+          <p class="text-xs sm:text-sm text-stone-500 font-medium">מאסטרקלאס: שרטוט שועל וקטורי ערני ולילה בעזרת כלי ה-Curvature Tool 🚀</p>
         </div>
       </div>
 
@@ -159,7 +159,7 @@
             <!-- 🖼️ חלונית תוצר סופי להגדלה משמאל -->
             <div onclick="openImageModal()" class="shrink-0 flex flex-col items-center bg-orange-50/80 p-2.5 rounded-2xl border border-orange-200 card-shadow hover:border-orange-400 group cursor-pointer transition-all">
               <div class="relative overflow-hidden rounded-xl w-36 h-24 border border-orange-200 bg-stone-800">
-                <img src="https://lh3.googleusercontent.com/d/1yZTyyK0lRHlxT7zj6rw_uQFa2O1GknV9" alt="התוצר הסופי המבוקש" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                <img src="https://lh3.googleusercontent.com/d/1E2mzZcTnhzaKj2-P-Vsr36upFsodV8Pr" alt="התוצר הסופי המבוקש" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                 <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                   <span class="text-white text-[11px] font-black bg-orange-600/90 px-2 py-1 rounded-lg shadow-md group-hover:scale-105 transition-transform flex items-center gap-1">
                     🔍 הגדל תמונה
@@ -282,10 +282,10 @@
       },
       {
         id: 2,
-        title: '🎯 חלק 2: "ראש השועל, האף, העיניים והשפם"',
-        subtitle: '📐 2. ראש ופרטי פנים',
-        description: 'שרטוט הראש המשולש בנטייה למעלה וימינה, יצירת עין עצומה/ישנה, אף שחור חד ושפמים בעזרת קווים נקיים.',
-        encouragement: 'שימוש בדאבל-קליק ב-Curvature מאפשר לשלב קווים ישרים וחדים של החרטום יחד עם הקימור של הראש!',
+        title: '🎯 חלק 2: "ראש השועל, האף, העין הבולטת והשפם"',
+        subtitle: '👀 2. ראש ועין בולטת',
+        description: 'שרטוט הראש המשולש בנטייה למעלה וימינה, יצירת עין פקוחה ובולטת בתוך הפנים, אף שחור חד ושפמים בעזרת קווים נקיים.',
+        encouragement: 'שימוש בדאבל-קליק ב-Curvature מאפשר לשלב קווים ישרים וחדים של החרטום יחד עם הקימור של הראש והעין הערנית!',
         svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
   <rect width="300" height="120" fill="#4A4D50"/>
   <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
@@ -305,8 +305,10 @@
   <polygon points="94,60 89,53 99,58" fill="#FFFFFF"/>
   <!-- אף -->
   <polygon points="135,82 128,78 129,85" fill="#231F20"/>
-  <!-- עין עצומה -->
-  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+  <!-- עין פקוחה ובולטת -->
+  <circle cx="105" cy="73" r="5.5" fill="#FFFFFF"/>
+  <circle cx="106" cy="73.5" r="3" fill="#231F20"/>
+  <circle cx="104.8" cy="72" r="1" fill="#FFFFFF"/>
   <!-- שפמים -->
   <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
   <line x1="110" y1="91" x2="123" y2="89" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
@@ -315,16 +317,16 @@
         steps: [
           { id: '2-1', text: 'שרטוט הראש: יוצרים את מתווה הראש הנטוי למעלה וימינה בעזרת דאבל-קליקים בחרטום ובאוזן ליצירת פינות חדות.' },
           { id: '2-2', text: 'אף שחור: מניחים משולש כהה בקצה החרטום הנטוי (שפיץ ימני עליון).' },
-          { id: '2-3', text: 'עין עצומה: בעזרת Curvature Tool מותחים קשת פתוחה קטנה בעלת עיקול רך כלפי מטה וקובעים Stroke כהה בעובי 2pt.' },
+          { id: '2-3', text: 'עין פקוחה ובולטת: בעזרת כלי העיגול (Ellipse Tool - מקש L) מציירים עיגול לבן גדול בתוך שטח הפנים (מתחת לאוזן ומעל השפם), ובתוכו עיגול אישון שחור ונקודת ברק לבנה קטנה.' },
           { id: '2-4', text: 'שפמים: מותחים 3 קווים ישרים ואלכסוניים בבסיס הלחי התחתונה.' }
         ]
       },
       {
         id: 3,
-        title: '🎯 חלק 3: "הזנב הזקוף והפרווה הלבנה בחזה ובזנב"',
-        subtitle: '🌾 3. זנב ופרטי פרווה',
-        description: 'עיצוב הזנב המעוגל העולה למעלה בצד ימין, שילוב שפיץ לבן בקצה הזנב ודשא/פרווה בתחתית הבטן.',
-        encouragement: 'כלי ה-Curvature מושלם ליצירת הקיעור של הזנב הזקוף העולה בטבעיות מורמת!',
+        title: '🎯 חלק 3: "הזנב המקומר והפרווה הלבנה בחזה ובזנב"',
+        subtitle: '🦊 3. זנב מקומר ופרווה',
+        description: 'עיצוב הזנב המקומר בצורת S מתפתלת בצד ימין, שילוב קצה פרווה לבן משונן ודשא/פרווה בתחתית הבטן.',
+        encouragement: 'כלי ה-Curvature מושלם ליצירת הפיתול החלק בצורת S של הזנב המקומר שמתעקל פנימה והחוצה בטבעיות!',
         svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
   <rect width="300" height="120" fill="#4A4D50"/>
   <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
@@ -334,9 +336,10 @@
         svgAfter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
   <rect width="300" height="120" fill="#4A4D50"/>
   <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
-  <!-- זנב -->
-  <path d="M 195,120 L 195,75 C 195,55 220,55 220,75 L 220,120 Z" fill="#EE7B1D"/>
-  <path d="M 205,75 C 205,60 220,60 220,75 L 220,95 C 212,95 205,85 205,75 Z" fill="#FFFFFF"/>
+  <!-- זנב מקומר בצורת S -->
+  <path d="M 192,120 C 218,120 226,102 212,86 C 200,72 206,56 226,64 C 216,74 222,86 232,96 C 242,108 232,120 202,120 Z" fill="#EE7B1D"/>
+  <!-- קצה לבן משונן בזנב -->
+  <path d="M 205,74 C 205,60 216,58 226,64 C 221,69 220,74 221,78 L 216,74 L 212,78 L 208,73 Z" fill="#FFFFFF"/>
   <!-- גוף -->
   <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
   <!-- ראש -->
@@ -345,7 +348,11 @@
   <polygon points="95,60 88,50 102,57" fill="#EE7B1D"/>
   <polygon points="94,60 89,53 99,58" fill="#FFFFFF"/>
   <polygon points="135,82 128,78 129,85" fill="#231F20"/>
-  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+  <!-- עין פקוחה ובולטת -->
+  <circle cx="105" cy="73" r="5.5" fill="#FFFFFF"/>
+  <circle cx="106" cy="73.5" r="3" fill="#231F20"/>
+  <circle cx="104.8" cy="72" r="1" fill="#FFFFFF"/>
+  <!-- שפמים -->
   <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
   <line x1="110" y1="91" x2="123" y2="89" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
   <line x1="112" y1="96" x2="124" y2="92" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
@@ -354,18 +361,18 @@
   <polygon points="175,120 179,109 183,120 187,110 191,120" fill="#FFFFFF"/>
 </svg>`,
         steps: [
-          { id: '3-1', text: 'שרטוט הזנב: בעזרת Curvature מותחים קשת חלקה שיוצאת מחלקו האחורי של הגוף ועולה אנכית כלפי מעלה עם קצה מעוגל.' },
-          { id: '3-2', text: 'שפיץ זנב לבן: מציירים אלמנט פנימי לבן בקצה הזנב העליון ליצירת הפרווה הבוהקת.' },
+          { id: '3-1', text: 'שרטוט הזנב המקומר: בעזרת Curvature מותחים קשת מתפתלת בצורת S שיוצאת מחלקו האחורי של הגוף, מתעקלת ימינה ואז שמאלה כלפי מעלה, ומסתיימת בשפיץ מעוקל באמצעות דאבל-קליק בקצה.' },
+          { id: '3-2', text: 'קצה זנב לבן משונן: מציירים אלמנט פנימי לבן בקצה העליון של הזנב המקומר, ומשתמשים בדאבל-קליקים ליצירת זיגזג חד המדמה קווצות פרווה.' },
           { id: '3-3', text: 'שיני פרווה בתחתית: מציירים משולשים קטנים לבנים וחדים בחיבור שבין השועל לקרקע.' },
           { id: '3-4', text: 'מאחדים את חלקי השועל לקבוצה אחת דחיסה באמצעות Ctrl + G.' }
         ]
       },
       {
         id: 4,
-        title: '🎯 חלק 4: "יצירת אווירת הלילה: ירח, כוכבים וצלליות"',
-        subtitle: '🌙 4. לילה, ירח וצל',
-        description: 'הוספת שמיים כהים (#4A4D50), כוכבים כתומים במעטפת קווים וצל אלכסוני דרמטי מתחת לשועל.',
-        encouragement: 'זהו השלב שמביא את כל הציור לחיים מרהיבים! שילוב של ניגודיות וצלליות שטוחות (Flat Shadows)!',
+        title: '🎯 חלק 4: "יצירת אווירת הלילה: מבנה הכוכבים המשתנה וצלליות"',
+        subtitle: '✨ 4. כוכבים וצל לילה',
+        description: 'הוספת שמיים כהים (#4A4D50), פיזור כוכבים כתומים בגדלים משתנים (חלולים ומלאים) במבנה קשתי דינמי וצל אלכסוני.',
+        encouragement: 'זהו השלב שמביא את כל הציור לחיים מרהיבים! שילוב של מקצב כוכבים מגוון, ניגודיות וצלליות שטוחות (Flat Shadows)!',
         svgBefore: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%">
   <rect width="300" height="120" fill="#4A4D50"/>
   <rect x="0" y="120" width="300" height="40" fill="#E2E5E8"/>
@@ -379,16 +386,23 @@
   <!-- צל אלכסוני -->
   <polygon points="90,120 170,160 0,160 0,120" fill="#CBD0D5"/>
 
-  <!-- כוכבים במעטפת כתום -->
-  <polygon points="60,30 63,38 72,38 65,43 67,51 60,46 53,51 55,43 48,38 57,38" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
-  <polygon points="120,35 122,41 129,41 124,45 126,51 120,47 114,51 116,45 111,41 118,41" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
-  <polygon points="175,25 178,33 187,33 180,38 182,46 175,41 168,46 170,38 163,33 172,33" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
-  <polygon points="235,30 238,38 247,38 240,43 242,51 235,46 228,51 230,43 223,38 232,38" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
-  <polygon points="145,55 146,58 150,58 147,60 148,64 145,62 142,64 143,60 140,58 144,58" fill="#EE7B1D"/>
+  <!-- מבנה כוכבים משתנה: גדולים ובינוניים חלולים + קטנים מלאים -->
+  <polygon points="62,32 65,40 74,40 67,45 69,53 62,48 55,53 57,45 50,40 59,40" fill="none" stroke="#EE7B1D" stroke-width="1.6"/>
+  <polygon points="98,24 100,29 106,29 101,32 103,38 98,34 93,38 95,32 90,29 96,29" fill="none" stroke="#EE7B1D" stroke-width="1.4"/>
+  <polygon points="122,40 124,45 130,45 125,48 127,54 122,50 117,54 119,48 114,45 120,45" fill="none" stroke="#EE7B1D" stroke-width="1.4"/>
+  <polygon points="164,28 167,35 175,35 169,40 171,47 164,42 157,47 159,40 153,35 161,35" fill="none" stroke="#EE7B1D" stroke-width="1.5"/>
+  <polygon points="190,52 192,57 198,57 193,60 195,66 190,62 185,66 187,60 182,57 188,57" fill="none" stroke="#EE7B1D" stroke-width="1.4"/>
+  <polygon points="236,32 239,40 248,40 241,45 243,53 236,48 229,53 231,45 224,40 233,40" fill="none" stroke="#EE7B1D" stroke-width="1.6"/>
+  <!-- כוכבים קטנים מלאים (Fill) -->
+  <polygon points="120,21 121,23 124,23 122,25 122,28 120,26 118,28 118,25 116,23 119,23" fill="#EE7B1D"/>
+  <polygon points="142,18 143,21 146,21 144,23 145,26 142,24 139,26 140,23 138,21 141,21" fill="#EE7B1D"/>
+  <polygon points="144,54 145,57 148,57 146,59 147,62 144,60 141,62 142,59 140,57 143,57" fill="#EE7B1D"/>
+  <polygon points="178,43 179,45 182,45 180,47 180,50 178,48 176,50 176,47 174,45 177,45" fill="#EE7B1D"/>
+  <polygon points="212,48 213,50 216,50 214,52 215,55 212,53 209,55 210,52 208,50 211,50" fill="#EE7B1D"/>
 
-  <!-- זנב -->
-  <path d="M 195,120 L 195,75 C 195,55 220,55 220,75 L 220,120 Z" fill="#EE7B1D"/>
-  <path d="M 205,75 C 205,60 220,60 220,75 L 220,95 C 212,95 205,85 205,75 Z" fill="#FFFFFF"/>
+  <!-- זנב מקומר בצורת S -->
+  <path d="M 192,120 C 218,120 226,102 212,86 C 200,72 206,56 226,64 C 216,74 222,86 232,96 C 242,108 232,120 202,120 Z" fill="#EE7B1D"/>
+  <path d="M 205,74 C 205,60 216,58 226,64 C 221,69 220,74 221,78 L 216,74 L 212,78 L 208,73 Z" fill="#FFFFFF"/>
 
   <!-- גוף -->
   <path d="M 90,120 C 90,95 110,85 150,85 C 180,85 200,95 200,120 Z" fill="#EE7B1D"/>
@@ -404,8 +418,10 @@
   <!-- אף -->
   <polygon points="135,82 128,78 129,85" fill="#231F20"/>
 
-  <!-- עין עצומה -->
-  <path d="M 102,73 Q 107,77 112,74" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+  <!-- עין פקוחה ובולטת -->
+  <circle cx="105" cy="73" r="5.5" fill="#FFFFFF"/>
+  <circle cx="106" cy="73.5" r="3" fill="#231F20"/>
+  <circle cx="104.8" cy="72" r="1" fill="#FFFFFF"/>
 
   <!-- שפמים -->
   <line x1="108" y1="86" x2="122" y2="86" stroke="#231F20" stroke-width="1.8" stroke-linecap="round"/>
@@ -419,7 +435,7 @@
         steps: [
           { id: '4-1', text: 'רקע השמיים והקרקע: מציירים מלבן שמיים אפור-כהה (#4A4D50) ומלבן קרקע בהיר (#E2E5E8) בתחתית.' },
           { id: '4-2', text: 'צל אלכסוני נפול: מציירים מצולע אפור (#CBD0D5) היוצא מזווית גוף השועל ונמתח אלכסונית שמאלה ומטה.' },
-          { id: '4-3', text: 'כוכבים בשמיים: משתמשים בכלי ה-Star Tool ליצירת כוכבים בקו מתאר (Outline) כתום בשמי הלילה.' },
+          { id: '4-3', text: 'מבנה כוכבים משתנה בשמיים: משתמשים בכלי ה-Star Tool ליצירת כוכבים בגדלים משתנים במבנה קשתי זורם — כוכבים גדולים ובינוניים בקו מתאר (Outline) כתום לצד כוכבים קטנים מלאים (Fill) כתומים.' },
           { id: '4-4', text: 'מוודאים שכל השכבות מסודרות נכון (השועל מעל הרקע והצל, והכוכבים מאחוריו).' }
         ]
       }
@@ -429,7 +445,7 @@
       "פשששש יא תותח על! איזה שליטה ב-Curvature Tool!",
       "אחוואניאסקי, דיוק העקומות שלך חלק יותר ממשי!",
       "כל הקלקה שלך ב-Curvature היא אמנות טהורה!",
-      "אילוסטרייטור בוכה מרוב נחת! השועל הלילי הזה יצא מטורף!",
+      "אילוסטרייטור בוכה מרוב נחת! השועל הערני והזנב המקומר יצאו מטורפים!",
       "אתה לא רק מעצב, אתה אמן דמויות וקטוריות סופר מקצועי!",
       "איזה מעבר מושלם בין פינה חדה לעקומה רכה!",
       "התלמיד עלה על רבו! איור אגדי, גאה בך ברמות!"
